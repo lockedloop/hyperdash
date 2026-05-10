@@ -1,0 +1,110 @@
+{
+  "alerts": [
+    {
+      "id": "alert-001",
+      "type": "bcr_tier_change",
+      "severity": "warning",
+      "title": "BCR Tier Changed",
+      "message": "BCR moved from STRONG (1.52) to HEALTHY (1.35)",
+      "triggered_at": "2023-12-01T00:15:00Z",
+      "acknowledged": true,
+      "acknowledged_at": "2023-12-01T08:30:00Z",
+      "data": {
+        "previous_bcr": 1.52,
+        "current_bcr": 1.35,
+        "previous_tier": "STRONG",
+        "current_tier": "HEALTHY"
+      }
+    },
+    {
+      "id": "alert-002",
+      "type": "volume_spike",
+      "severity": "info",
+      "title": "Volume Spike Detected",
+      "message": "24h volume increased 45% to $5.2B",
+      "triggered_at": "2024-01-11T14:30:00Z",
+      "acknowledged": true,
+      "acknowledged_at": "2024-01-11T15:00:00Z",
+      "data": {
+        "previous_volume": 3580000000,
+        "current_volume": 5200000000,
+        "change_percent": 45.25
+      }
+    },
+    {
+      "id": "alert-003",
+      "type": "funding_rate_high",
+      "severity": "warning",
+      "title": "High Funding Rate",
+      "message": "Funding rate reached 0.062% (68% annualized)",
+      "triggered_at": "2024-01-11T16:00:00Z",
+      "acknowledged": true,
+      "acknowledged_at": "2024-01-11T18:00:00Z",
+      "data": {
+        "funding_rate": 0.0062,
+        "annualized": 68.02,
+        "threshold": 0.005
+      }
+    },
+    {
+      "id": "alert-004",
+      "type": "price_ath_proximity",
+      "severity": "info",
+      "title": "Approaching ATH",
+      "message": "Price within 15% of all-time high ($35.20)",
+      "triggered_at": "2023-12-18T10:00:00Z",
+      "acknowledged": true,
+      "acknowledged_at": "2023-12-18T10:30:00Z",
+      "data": {
+        "current_price": 30.50,
+        "ath": 35.20,
+        "distance_percent": 13.35
+      }
+    },
+    {
+      "id": "alert-005",
+      "type": "oi_record",
+      "severity": "info",
+      "title": "Open Interest Record",
+      "message": "Open interest reached new ATH of $2.1B",
+      "triggered_at": "2023-12-20T22:00:00Z",
+      "acknowledged": true,
+      "acknowledged_at": "2023-12-21T08:00:00Z",
+      "data": {
+        "previous_ath": 1950000000,
+        "new_ath": 2100000000
+      }
+    },
+    {
+      "id": "alert-006",
+      "type": "bcr_healthy",
+      "severity": "info",
+      "title": "BCR Status Update",
+      "message": "BCR is in HEALTHY tier (1.22)",
+      "triggered_at": "2024-01-15T10:00:00Z",
+      "acknowledged": false,
+      "acknowledged_at": null,
+      "data": {
+        "current_bcr": 1.22,
+        "tier": "HEALTHY",
+        "trend": "decreasing"
+      }
+    }
+  ],
+  "notification_settings": {
+    "discord_enabled": false,
+    "telegram_enabled": false,
+    "email_enabled": false,
+    "thresholds": {
+      "bcr_strong": 1.5,
+      "bcr_healthy": 1.0,
+      "bcr_watch": 0.5,
+      "volume_spike_percent": 30,
+      "funding_rate_warning": 0.005,
+      "funding_rate_critical": 0.01,
+      "oi_change_percent": 20,
+      "price_ath_proximity": 0.15
+    }
+  },
+  "last_updated": "2024-01-15T12:00:00Z"
+}

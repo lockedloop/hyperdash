@@ -1,0 +1,118 @@
+{
+  "timestamp": "2024-01-15T12:00:00Z",
+  "price": {
+    "usd": 24.85,
+    "change_24h": 3.42,
+    "change_7d": -2.15,
+    "change_30d": 15.67,
+    "ath": 35.20,
+    "ath_date": "2024-12-20T00:00:00Z",
+    "ath_change_percent": -29.4
+  },
+  "market": {
+    "market_cap": 8320000000,
+    "market_cap_rank": 32,
+    "fully_diluted_valuation": 24850000000,
+    "circulating_supply": 334726850,
+    "total_supply": 1000000000,
+    "max_supply": 1000000000
+  },
+  "exchange": {
+    "volume_24h": 4250000000,
+    "volume_7d_avg": 3800000000,
+    "open_interest": 1850000000,
+    "funding_rate": 0.0045,
+    "funding_rate_annualized": 49.28,
+    "total_value_locked": 2100000000,
+    "hype_staked": 125000000,
+    "hype_staked_percent": 37.35
+  },
+  "revenue": {
+    "fees_24h": 2850000,
+    "fees_7d": 18500000,
+    "fees_30d": 75200000,
+    "fees_annualized": 914000000,
+    "protocol_revenue_30d": 37600000,
+    "ps_ratio": 10.8
+  },
+  "buyback": {
+    "current_month": {
+      "amount_usd": 12500000,
+      "amount_hype": 503018,
+      "start_date": "2024-01-01T00:00:00Z"
+    },
+    "last_month": {
+      "amount_usd": 28400000,
+      "amount_hype": 1142570,
+      "period": "2023-12"
+    },
+    "cumulative": {
+      "amount_usd": 156000000,
+      "amount_hype": 6280000
+    }
+  },
+  "vesting": {
+    "monthly_distribution": 10333333,
+    "next_unlock_date": "2024-02-01T00:00:00Z",
+    "next_unlock_amount": 10333333,
+    "remaining_locked": 388333334,
+    "vesting_end_date": "2027-11-29T00:00:00Z"
+  },
+  "bcr": {
+    "current": 1.22,
+    "previous_month": 1.35,
+    "tier": "HEALTHY",
+    "trend": "decreasing",
+    "three_month_avg": 1.28
+  },
+  "comparables": {
+    "dydx": {
+      "symbol": "DYDX",
+      "market_cap": 1250000000,
+      "ps_ratio": 25.4,
+      "volume_24h": 850000000
+    },
+    "gmx": {
+      "symbol": "GMX",
+      "market_cap": 520000000,
+      "ps_ratio": 8.2,
+      "volume_24h": 320000000
+    },
+    "vertex": {
+      "symbol": "VRTX",
+      "market_cap": 180000000,
+      "ps_ratio": 12.5,
+      "volume_24h": 450000000
+    }
+  },
+  "alerts": {
+    "active": [
+      {
+        "id": "bcr-healthy",
+        "type": "bcr_tier",
+        "message": "BCR is in HEALTHY tier (1.22)",
+        "severity": "info",
+        "triggered_at": "2024-01-15T10:00:00Z"
+      }
+    ],
+    "last_triggered": "2024-01-15T10:00:00Z"
+  },
+  "sources": {
+    "coingecko": {
+      "status": "ok",
+      "last_updated": "2024-01-15T11:58:00Z"
+    },
+    "hyperliquid": {
+      "status": "ok",
+      "last_updated": "2024-01-15T11:59:00Z"
+    },
+    "asxn": {
+      "status": "ok",
+      "last_updated": "2024-01-15T08:00:00Z"
+    },
+    "tokenomist": {
+      "status": "ok",
+      "last_updated": "2024-01-15T00:00:00Z"
+    }
+  }
+}

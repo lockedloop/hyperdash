@@ -1,0 +1,159 @@
+{
+  "daily": [
+    {
+      "date": "2024-01-15",
+      "price": 24.85,
+      "volume": 4250000000,
+      "open_interest": 1850000000,
+      "funding_rate": 0.0045,
+      "fees": 2850000,
+      "bcr": null
+    },
+    {
+      "date": "2024-01-14",
+      "price": 24.03,
+      "volume": 3980000000,
+      "open_interest": 1780000000,
+      "funding_rate": 0.0038,
+      "fees": 2650000,
+      "bcr": null
+    },
+    {
+      "date": "2024-01-13",
+      "price": 23.85,
+      "volume": 4120000000,
+      "open_interest": 1720000000,
+      "funding_rate": 0.0042,
+      "fees": 2780000,
+      "bcr": null
+    },
+    {
+      "date": "2024-01-12",
+      "price": 24.50,
+      "volume": 4580000000,
+      "open_interest": 1890000000,
+      "funding_rate": 0.0055,
+      "fees": 3100000,
+      "bcr": null
+    },
+    {
+      "date": "2024-01-11",
+      "price": 25.20,
+      "volume": 5200000000,
+      "open_interest": 1950000000,
+      "funding_rate": 0.0062,
+      "fees": 3450000,
+      "bcr": null
+    },
+    {
+      "date": "2024-01-10",
+      "price": 24.80,
+      "volume": 4850000000,
+      "open_interest": 1820000000,
+      "funding_rate": 0.0048,
+      "fees": 3200000,
+      "bcr": null
+    },
+    {
+      "date": "2024-01-09",
+      "price": 23.90,
+      "volume": 4200000000,
+      "open_interest": 1680000000,
+      "funding_rate": 0.0035,
+      "fees": 2750000,
+      "bcr": null
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2024-01",
+      "avg_price": 24.45,
+      "total_volume": 62000000000,
+      "avg_open_interest": 1800000000,
+      "total_fees": 42000000,
+      "buyback_usd": 12500000,
+      "buyback_hype": 503018,
+      "distribution_hype": 10333333,
+      "bcr": 1.22
+    },
+    {
+      "month": "2023-12",
+      "avg_price": 21.50,
+      "total_volume": 85000000000,
+      "avg_open_interest": 2100000000,
+      "total_fees": 58000000,
+      "buyback_usd": 28400000,
+      "buyback_hype": 1142570,
+      "distribution_hype": 10333333,
+      "bcr": 1.35
+    },
+    {
+      "month": "2023-11",
+      "avg_price": 18.20,
+      "total_volume": 72000000000,
+      "avg_open_interest": 1650000000,
+      "total_fees": 48000000,
+      "buyback_usd": 22100000,
+      "buyback_hype": 1214286,
+      "distribution_hype": 10333333,
+      "bcr": 1.18
+    },
+    {
+      "month": "2023-10",
+      "avg_price": 15.80,
+      "total_volume": 58000000000,
+      "avg_open_interest": 1420000000,
+      "total_fees": 38000000,
+      "buyback_usd": 18500000,
+      "buyback_hype": 1170886,
+      "distribution_hype": 10333333,
+      "bcr": 1.13
+    },
+    {
+      "month": "2023-09",
+      "avg_price": 12.40,
+      "total_volume": 45000000000,
+      "avg_open_interest": 980000000,
+      "total_fees": 28000000,
+      "buyback_usd": 14200000,
+      "buyback_hype": 1145161,
+      "distribution_hype": 10333333,
+      "bcr": 1.11
+    },
+    {
+      "month": "2023-08",
+      "avg_price": 10.50,
+      "total_volume": 38000000000,
+      "avg_open_interest": 820000000,
+      "total_fees": 22000000,
+      "buyback_usd": 11800000,
+      "buyback_hype": 1123810,
+      "distribution_hype": 10333333,
+      "bcr": 1.09
+    }
+  ],
+  "bcr_history": [
+    { "month": "2024-01", "bcr": 1.22, "tier": "HEALTHY" },
+    { "month": "2023-12", "bcr": 1.35, "tier": "HEALTHY" },
+    { "month": "2023-11", "bcr": 1.18, "tier": "HEALTHY" },
+    { "month": "2023-10", "bcr": 1.13, "tier": "HEALTHY" },
+    { "month": "2023-09", "bcr": 1.11, "tier": "HEALTHY" },
+    { "month": "2023-08", "bcr": 1.09, "tier": "HEALTHY" },
+    { "month": "2023-07", "bcr": 0.95, "tier": "WATCH" },
+    { "month": "2023-06", "bcr": 0.88, "tier": "WATCH" }
+  ],
+  "vesting_schedule": [
+    { "date": "2024-02-01", "amount": 10333333, "cumulative_unlocked": 355393517 },
+    { "date": "2024-03-01", "amount": 10333333, "cumulative_unlocked": 365726850 },
+    { "date": "2024-04-01", "amount": 10333333, "cumulative_unlocked": 376060183 },
+    { "date": "2024-05-01", "amount": 10333333, "cumulative_unlocked": 386393516 },
+    { "date": "2024-06-01", "amount": 10333333, "cumulative_unlocked": 396726849 },
+    { "date": "2024-07-01", "amount": 10333333, "cumulative_unlocked": 407060182 },
+    { "date": "2024-08-01", "amount": 10333333, "cumulative_unlocked": 417393515 },
+    { "date": "2024-09-01", "amount": 10333333, "cumulative_unlocked": 427726848 },
+    { "date": "2024-10-01", "amount": 10333333, "cumulative_unlocked": 438060181 },
+    { "date": "2024-11-01", "amount": 10333333, "cumulative_unlocked": 448393514 },
+    { "date": "2024-12-01", "amount": 10333333, "cumulative_unlocked": 458726847 }
+  ],
+  "last_updated": "2024-01-15T12:00:00Z"
+}

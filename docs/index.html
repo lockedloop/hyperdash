@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hyperliquid HYPE Live Dashboard - BCR tracking, price projections, and automated alerts">
+  <meta name="theme-color" content="#0f172a">
+  <title>HyperWatch - HYPE Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">
+          <span class="logo-icon">📊</span>
+          <span class="logo-text">HyperWatch</span>
+        </h1>
+        <span class="subtitle">HYPE Dashboard</span>
+      </div>
+      <div class="header-right">
+        <div class="last-updated">
+          <span class="label">Last updated:</span>
+          <span id="last-updated-time">--</span>
+        </div>
+        <button id="settings-btn" class="icon-btn" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="dashboard-grid">
+
+      <!-- Panel 1: Price & Market Overview -->
+      <section class="panel panel-price" id="panel-price">
+        <div class="panel-header">
+          <h2>Price & Market</h2>
+          <span class="panel-badge" id="price-change-badge">--</span>
+        </div>
+        <div class="panel-content">
+          <div class="price-main">
+            <span class="price-value" id="price-usd">$--</span>
+            <span class="price-change" id="price-change-24h">--</span>
+          </div>
+          <div class="price-stats">
+            <div class="stat">
+              <span class="stat-label">Market Cap</span>
+              <span class="stat-value" id="market-cap">--</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">FDV</span>
+              <span class="stat-value" id="fdv">--</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Circulating</span>
+              <span class="stat-value" id="circulating-supply">--</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">ATH</span>
+              <span class="stat-value" id="ath">--</span>
+            </div>
+          </div>
+          <div class="price-chart-container">
+            <canvas id="price-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 2: BCR Gauge -->
+      <section class="panel panel-bcr" id="panel-bcr">
+        <div class="panel-header">
+          <h2>Buyback Coverage Ratio</h2>
+          <span class="panel-badge bcr-tier" id="bcr-tier">--</span>
+        </div>
+        <div class="panel-content">
+          <div class="bcr-gauge-container">
+            <div class="bcr-gauge">
+              <svg viewBox="0 0 200 120" class="bcr-gauge-svg">
+                <defs>
+                  <linearGradient id="bcr-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ef4444"/>
+                    <stop offset="33%" stop-color="#f97316"/>
+                    <stop offset="50%" stop-color="#eab308"/>
+                    <stop offset="100%" stop-color="#10b981"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#bcr-gradient)" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="0"/>
+                <line id="bcr-needle" x1="100" y1="100" x2="100" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="8" fill="#fff"/>
+              </svg>
+              <div class="bcr-value-display">
+                <span class="bcr-value" id="bcr-value">--</span>
+                <span class="bcr-label">BCR</span>
+              </div>
+            </div>
+            <div class="bcr-scale">
+              <span>0</span>
+              <span>0.5</span>
+              <span>1.0</span>
+              <span>1.5</span>
+              <span>2.0+</span>
+            </div>
+          </div>
+          <div class="bcr-details">
+            <div class="bcr-stat">
+              <span class="stat-label">Monthly Buyback</span>
+              <span class="stat-value" id="monthly-buyback">--</span>
+            </div>
+            <div class="bcr-stat">
+              <span class="stat-label">Monthly Distribution</span>
+              <span class="stat-value" id="monthly-distribution">--</span>
+            </div>
+            <div class="bcr-stat">
+              <span class="stat-label">Previous Month</span>
+              <span class="stat-value" id="prev-bcr">--</span>
+            </div>
+            <div class="bcr-stat">
+              <span class="stat-label">3-Month Avg</span>
+              <span class="stat-value" id="bcr-3m-avg">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Exchange Metrics -->
+      <section class="panel panel-exchange" id="panel-exchange">
+        <div class="panel-header">
+          <h2>Exchange Metrics</h2>
+        </div>
+        <div class="panel-content">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">24h Volume</span>
+              <span class="metric-value" id="volume-24h">--</span>
+              <span class="metric-change" id="volume-change">--</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Open Interest</span>
+              <span class="metric-value" id="open-interest">--</span>
+              <span class="metric-change" id="oi-change">--</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Funding Rate</span>
+              <span class="metric-value" id="funding-rate">--</span>
+              <span class="metric-sub" id="funding-annualized">-- annualized</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">TVL</span>
+              <span class="metric-value" id="tvl">--</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">HYPE Staked</span>
+              <span class="metric-value" id="hype-staked">--</span>
+              <span class="metric-sub" id="hype-staked-pct">-- of supply</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">P/S Ratio</span>
+              <span class="metric-value" id="ps-ratio">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 4: Revenue & Fees -->
+      <section class="panel panel-revenue" id="panel-revenue">
+        <div class="panel-header">
+          <h2>Revenue & Fees</h2>
+        </div>
+        <div class="panel-content">
+          <div class="revenue-summary">
+            <div class="revenue-main">
+              <span class="revenue-label">30-Day Fees</span>
+              <span class="revenue-value" id="fees-30d">--</span>
+            </div>
+            <div class="revenue-annualized">
+              <span class="revenue-label">Annualized</span>
+              <span class="revenue-value" id="fees-annualized">--</span>
+            </div>
+          </div>
+          <div class="revenue-breakdown">
+            <div class="revenue-item">
+              <span class="item-label">24h Fees</span>
+              <span class="item-value" id="fees-24h">--</span>
+            </div>
+            <div class="revenue-item">
+              <span class="item-label">7d Fees</span>
+              <span class="item-value" id="fees-7d">--</span>
+            </div>
+            <div class="revenue-item">
+              <span class="item-label">Protocol Revenue (30d)</span>
+              <span class="item-value" id="protocol-revenue">--</span>
+            </div>
+          </div>
+          <div class="revenue-chart-container">
+            <canvas id="revenue-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 5: Vesting Schedule -->
+      <section class="panel panel-vesting" id="panel-vesting">
+        <div class="panel-header">
+          <h2>Vesting Schedule</h2>
+        </div>
+        <div class="panel-content">
+          <div class="vesting-summary">
+            <div class="vesting-stat">
+              <span class="stat-label">Next Unlock</span>
+              <span class="stat-value" id="next-unlock-date">--</span>
+            </div>
+            <div class="vesting-stat">
+              <span class="stat-label">Amount</span>
+              <span class="stat-value" id="next-unlock-amount">--</span>
+            </div>
+            <div class="vesting-stat">
+              <span class="stat-label">Remaining Locked</span>
+              <span class="stat-value" id="remaining-locked">--</span>
+            </div>
+            <div class="vesting-stat">
+              <span class="stat-label">Vesting End</span>
+              <span class="stat-value" id="vesting-end">--</span>
+            </div>
+          </div>
+          <div class="vesting-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" id="vesting-progress-fill"></div>
+            </div>
+            <div class="progress-labels">
+              <span id="vesting-unlocked-pct">--% unlocked</span>
+              <span id="vesting-locked-pct">--% locked</span>
+            </div>
+          </div>
+          <div class="vesting-chart-container">
+            <canvas id="vesting-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 6: Buyback History -->
+      <section class="panel panel-buyback" id="panel-buyback">
+        <div class="panel-header">
+          <h2>Buyback History</h2>
+        </div>
+        <div class="panel-content">
+          <div class="buyback-summary">
+            <div class="buyback-stat">
+              <span class="stat-label">Current Month</span>
+              <span class="stat-value" id="buyback-current">--</span>
+            </div>
+            <div class="buyback-stat">
+              <span class="stat-label">Last Month</span>
+              <span class="stat-value" id="buyback-last">--</span>
+            </div>
+            <div class="buyback-stat">
+              <span class="stat-label">Cumulative USD</span>
+              <span class="stat-value" id="buyback-cumulative-usd">--</span>
+            </div>
+            <div class="buyback-stat">
+              <span class="stat-label">Cumulative HYPE</span>
+              <span class="stat-value" id="buyback-cumulative-hype">--</span>
+            </div>
+          </div>
+          <div class="buyback-chart-container">
+            <canvas id="buyback-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 7: Projections -->
+      <section class="panel panel-projections" id="panel-projections">
+        <div class="panel-header">
+          <h2>Price Projections</h2>
+          <div class="projection-toggle">
+            <button class="toggle-btn active" data-period="12m">12M</button>
+            <button class="toggle-btn" data-period="24m">24M</button>
+          </div>
+        </div>
+        <div class="panel-content">
+          <div class="scenarios">
+            <div class="scenario scenario-bear">
+              <div class="scenario-header">
+                <span class="scenario-label">Bear</span>
+                <span class="scenario-price" id="bear-price">--</span>
+              </div>
+              <div class="scenario-details">
+                <span class="scenario-mcap" id="bear-mcap">--</span>
+                <span class="scenario-change" id="bear-change">--</span>
+              </div>
+            </div>
+            <div class="scenario scenario-base">
+              <div class="scenario-header">
+                <span class="scenario-label">Base</span>
+                <span class="scenario-price" id="base-price">--</span>
+              </div>
+              <div class="scenario-details">
+                <span class="scenario-mcap" id="base-mcap">--</span>
+                <span class="scenario-change" id="base-change">--</span>
+              </div>
+            </div>
+            <div class="scenario scenario-bull">
+              <div class="scenario-header">
+                <span class="scenario-label">Bull</span>
+                <span class="scenario-price" id="bull-price">--</span>
+              </div>
+              <div class="scenario-details">
+                <span class="scenario-mcap" id="bull-mcap">--</span>
+                <span class="scenario-change" id="bull-change">--</span>
+              </div>
+            </div>
+          </div>
+          <div class="sensitivity-table-container">
+            <h3>Sensitivity Analysis</h3>
+            <div class="sensitivity-table" id="sensitivity-table">
+              <!-- Generated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 8: Alerts -->
+      <section class="panel panel-alerts" id="panel-alerts">
+        <div class="panel-header">
+          <h2>Alerts</h2>
+          <span class="alert-count" id="alert-count">0</span>
+        </div>
+        <div class="panel-content">
+          <div class="alerts-list" id="alerts-list">
+            <!-- Generated by JS -->
+            <div class="alert-empty">No active alerts</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 9: Comparables -->
+      <section class="panel panel-comparables" id="panel-comparables">
+        <div class="panel-header">
+          <h2>Comparables</h2>
+        </div>
+        <div class="panel-content">
+          <div class="comparables-table">
+            <div class="comp-header">
+              <span>Token</span>
+              <span>Market Cap</span>
+              <span>P/S Ratio</span>
+              <span>24h Volume</span>
+            </div>
+            <div class="comp-row comp-hype">
+              <span class="comp-name">HYPE</span>
+              <span class="comp-mcap" id="comp-hype-mcap">--</span>
+              <span class="comp-ps" id="comp-hype-ps">--</span>
+              <span class="comp-vol" id="comp-hype-vol">--</span>
+            </div>
+            <div class="comp-row" id="comp-dydx">
+              <span class="comp-name">DYDX</span>
+              <span class="comp-mcap">--</span>
+              <span class="comp-ps">--</span>
+              <span class="comp-vol">--</span>
+            </div>
+            <div class="comp-row" id="comp-gmx">
+              <span class="comp-name">GMX</span>
+              <span class="comp-mcap">--</span>
+              <span class="comp-ps">--</span>
+              <span class="comp-vol">--</span>
+            </div>
+            <div class="comp-row" id="comp-vertex">
+              <span class="comp-name">VRTX</span>
+              <span class="comp-mcap">--</span>
+              <span class="comp-ps">--</span>
+              <span class="comp-vol">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Settings Drawer -->
+    <aside id="settings-drawer" class="settings-drawer">
+      <div class="drawer-header">
+        <h2>Settings</h2>
+        <button id="close-settings" class="icon-btn" aria-label="Close settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-content">
+        <div class="setting-group">
+          <h3>Notifications</h3>
+          <label class="setting-item">
+            <span>Enable browser notifications</span>
+            <input type="checkbox" id="setting-notifications">
+          </label>
+        </div>
+        <div class="setting-group">
+          <h3>Alert Thresholds</h3>
+          <label class="setting-item">
+            <span>BCR Warning (&lt;)</span>
+            <input type="number" id="setting-bcr-warning" value="1.0" step="0.1" min="0">
+          </label>
+          <label class="setting-item">
+            <span>Volume Spike (%)</span>
+            <input type="number" id="setting-volume-spike" value="30" step="5" min="10">
+          </label>
+          <label class="setting-item">
+            <span>Funding Rate Warning (%)</span>
+            <input type="number" id="setting-funding-warning" value="0.5" step="0.1" min="0">
+          </label>
+        </div>
+        <div class="setting-group">
+          <h3>Display</h3>
+          <label class="setting-item">
+            <span>Refresh interval (seconds)</span>
+            <input type="number" id="setting-refresh" value="60" step="15" min="30" max="300">
+          </label>
+        </div>
+        <div class="setting-group">
+          <h3>Data Sources</h3>
+          <div class="sources-status" id="sources-status">
+            <!-- Generated by JS -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Overlay for settings -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- Loading state -->
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <span>Loading dashboard...</span>
+    </div>
+
+    <!-- Error toast -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

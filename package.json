@@ -1,0 +1,33 @@
+{
+  "name": "hyperwatch",
+  "version": "1.0.0",
+  "description": "Hyperliquid HYPE Live Dashboard with BCR tracking, price projections, and automated alerts",
+  "type": "module",
+  "scripts": {
+    "fetch": "tsx scripts/fetch.ts",
+    "fetch:quick": "tsx scripts/fetch.ts --quick",
+    "evaluate": "tsx scripts/evaluate.ts",
+    "notify": "tsx scripts/notify.ts",
+    "project": "tsx scripts/project.ts",
+    "dev": "npx serve docs -l 3000",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "hyperliquid",
+    "hype",
+    "dashboard",
+    "bcr",
+    "buyback",
+    "crypto"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

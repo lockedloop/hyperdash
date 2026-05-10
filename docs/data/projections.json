@@ -1,0 +1,151 @@
+{
+  "generated_at": "2024-01-15T12:00:00Z",
+  "current_price": 24.85,
+  "current_market_cap": 8320000000,
+  "scenarios": {
+    "bear": {
+      "label": "Bear Case",
+      "description": "Market downturn, reduced trading activity",
+      "assumptions": {
+        "volume_growth": -0.20,
+        "fee_rate": 0.00025,
+        "ps_ratio": 8,
+        "market_share_change": -0.10
+      },
+      "projections": {
+        "12m": {
+          "price": 18.50,
+          "market_cap": 6900000000,
+          "annualized_revenue": 650000000,
+          "bcr_estimate": 0.85
+        },
+        "24m": {
+          "price": 22.00,
+          "market_cap": 8800000000,
+          "annualized_revenue": 720000000,
+          "bcr_estimate": 0.92
+        }
+      }
+    },
+    "base": {
+      "label": "Base Case",
+      "description": "Continued growth in line with trends",
+      "assumptions": {
+        "volume_growth": 0.15,
+        "fee_rate": 0.00025,
+        "ps_ratio": 12,
+        "market_share_change": 0.05
+      },
+      "projections": {
+        "12m": {
+          "price": 35.00,
+          "market_cap": 13500000000,
+          "annualized_revenue": 1100000000,
+          "bcr_estimate": 1.25
+        },
+        "24m": {
+          "price": 48.00,
+          "market_cap": 19800000000,
+          "annualized_revenue": 1400000000,
+          "bcr_estimate": 1.35
+        }
+      }
+    },
+    "bull": {
+      "label": "Bull Case",
+      "description": "Strong crypto bull market, major adoption",
+      "assumptions": {
+        "volume_growth": 0.50,
+        "fee_rate": 0.00025,
+        "ps_ratio": 18,
+        "market_share_change": 0.20
+      },
+      "projections": {
+        "12m": {
+          "price": 65.00,
+          "market_cap": 25800000000,
+          "annualized_revenue": 1800000000,
+          "bcr_estimate": 1.65
+        },
+        "24m": {
+          "price": 95.00,
+          "market_cap": 40000000000,
+          "annualized_revenue": 2500000000,
+          "bcr_estimate": 1.85
+        }
+      }
+    }
+  },
+  "sensitivity_table": {
+    "volume_scenarios": [-0.30, -0.15, 0, 0.15, 0.30, 0.50],
+    "ps_ratios": [6, 8, 10, 12, 15, 18],
+    "prices": [
+      [11.50, 15.30, 19.20, 23.00, 28.80, 34.50],
+      [13.80, 18.40, 23.00, 27.60, 34.50, 41.40],
+      [16.10, 21.50, 26.90, 32.20, 40.30, 48.30],
+      [18.40, 24.50, 30.70, 36.80, 46.00, 55.20],
+      [21.00, 28.00, 35.00, 42.00, 52.50, 63.00],
+      [23.60, 31.50, 39.40, 47.20, 59.00, 70.80]
+    ]
+  },
+  "valuation_comparables": {
+    "by_ps_ratio": {
+      "dydx_multiple": {
+        "ps_ratio": 25.4,
+        "implied_hype_price": 52.80,
+        "implied_market_cap": 17680000000
+      },
+      "gmx_multiple": {
+        "ps_ratio": 8.2,
+        "implied_hype_price": 17.05,
+        "implied_market_cap": 5710000000
+      },
+      "average_perp_dex": {
+        "ps_ratio": 15.0,
+        "implied_hype_price": 31.20,
+        "implied_market_cap": 10450000000
+      }
+    },
+    "by_volume_market_cap": {
+      "current_ratio": 0.51,
+      "industry_avg_ratio": 0.35,
+      "implied_fair_value": 35.60
+    }
+  },
+  "key_metrics_forecast": {
+    "quarterly": [
+      {
+        "quarter": "Q1 2024",
+        "projected_volume": 280000000000,
+        "projected_fees": 70000000,
+        "projected_buyback": 35000000,
+        "supply_increase": 31000000,
+        "bcr_forecast": 1.15
+      },
+      {
+        "quarter": "Q2 2024",
+        "projected_volume": 320000000000,
+        "projected_fees": 80000000,
+        "projected_buyback": 40000000,
+        "supply_increase": 31000000,
+        "bcr_forecast": 1.22
+      },
+      {
+        "quarter": "Q3 2024",
+        "projected_volume": 380000000000,
+        "projected_fees": 95000000,
+        "projected_buyback": 47500000,
+        "supply_increase": 31000000,
+        "bcr_forecast": 1.30
+      },
+      {
+        "quarter": "Q4 2024",
+        "projected_volume": 450000000000,
+        "projected_fees": 112500000,
+        "projected_buyback": 56250000,
+        "supply_increase": 31000000,
+        "bcr_forecast": 1.42
+      }
+    ]
+  }
+}
